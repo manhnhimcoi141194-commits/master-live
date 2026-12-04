@@ -45,7 +45,7 @@ def worker():
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT),**kw)
     def do_GET(self):
-        if self.path=='/api/live':
+        if self.path.split('?')[0]=='/api/live':
             with lock: data=json.dumps(state,ensure_ascii=False).encode()
             self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(data)
         else: super().do_GET()
