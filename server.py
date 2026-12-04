@@ -1,3 +1,4 @@
+import os
 import json, re, threading, time
 from pathlib import Path
 from datetime import datetime
@@ -49,4 +50,4 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_response(200); self.send_header('Content-Type','application/json; charset=utf-8'); self.send_header('Cache-Control','no-store'); self.end_headers(); self.wfile.write(data)
         else: super().do_GET()
 if __name__=='__main__':
-    threading.Thread(target=worker,daemon=True).start(); print('http://127.0.0.1:8765'); ThreadingHTTPServer(('127.0.0.1',8765),Handler).serve_forever()
+    threading.Thread(target=worker,daemon=True).start(); print('Listening on port '+os.environ.get('PORT','8765'), flush=True); ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','8765'))),Handler).serve_forever()
